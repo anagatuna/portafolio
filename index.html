@@ -50,11 +50,15 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:40px;padding:0 18px;border-radius:980px;border:0;background:var(--card);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;grid-auto-flow:dense}
 .card{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .card:hover{transform:translateY(-4px)}
 .art{aspect-ratio:16/10;position:relative}
 .art svg{position:absolute;inset:0;width:100%;height:100%}
+.shot{position:absolute;inset:0;background:linear-gradient(180deg,var(--b),color-mix(in srgb,var(--b) 70%,#ff9cc2));padding:7% 8% 0;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;box-shadow:0 10px 30px rgba(120,40,80,.18)}
+.shot.mob{padding:6% 0 0;display:flex;justify-content:center}
+.shot.mob img{width:auto;max-width:none;aspect-ratio:390/844;height:118%;border-radius:26px;border:6px solid #1d1d1f;box-shadow:0 12px 30px rgba(120,40,80,.25)}
 .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .kind{font-size:13px;font-weight:600;color:var(--pinkd)}
 .body p{margin:0;color:var(--mut);font-size:15px;flex:1}
@@ -64,7 +68,7 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
 .link:hover{text-decoration:underline}
 .priv{font-size:14px;color:var(--mut);margin-top:4px}
 .card.big{grid-column:span 2;flex-direction:row}
-.card.big .art{flex:1.2;aspect-ratio:auto;min-height:300px}
+.card.big .art{flex:1.25;aspect-ratio:auto;min-height:280px;align-self:stretch}
 .card.big .body{flex:1;justify-content:center;padding:32px}
 .about{background:var(--blush)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
@@ -84,7 +88,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(prefers-reduced-motion:reduce){.card{animation:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big{grid-column:span 2}}
 @media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}nav ul{gap:16px}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto;flex-direction:column}.card.big .art{min-height:0;aspect-ratio:16/10;flex:none}.card.big .body{padding:22px 24px 24px}.stage{aspect-ratio:1.4/1;border-radius:24px 24px 0 0}nav ul li:nth-child(2){display:none}.stack{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto;flex-direction:column}.card.big .art{aspect-ratio:16/10;flex:none;align-self:stretch}.card.big .body{padding:22px 24px 24px}.stage{aspect-ratio:1.4/1;border-radius:24px 24px 0 0}nav ul li:nth-child(2){display:none}.stack{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -121,22 +125,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 const P=[
 {n:'Becas de Posgrado',k:'profesional',t:'FACPYA',d:'Sistema para gestionar las becas de posgrado de FACPYA, desarrollado como parte de mi trabajo actual como desarrolladora.',s:['C#','ASP.NET','SQL Server'],a:'cap',big:1},
 {n:'Airbnb Manager',k:'personal',t:'App',d:'App que hice para mis papás para organizar la limpieza y las reservas de su Airbnb.',s:['TypeScript'],a:'cal'},
-{n:'Daylist',k:'personal',t:'App móvil',d:'App para organizar tu día y compartir tus listas con amigos: registro, perfil, amigos y tareas sincronizadas en la nube.',s:['React Native','Expo','Firebase'],a:'phone',r:'Daylist'},
+{n:'Daylist',k:'personal',t:'App móvil',d:'Tu diario musical: comparte la canción de tu día y lo que te transmite, sigue a tus amigos, guarda tus artistas favoritos y mira tus estadísticas con Spotify.',s:['React Native','Expo','Firebase','Spotify API'],a:'phone',r:'Daylist',img:'daylist',mob:1},
 {n:'Valorant Esports',k:'personal',t:'Web app',d:'Estadísticas de la escena competitiva de Valorant: equipos, partidos, resultados y eventos, alimentada por scrapers propios.',s:['Next.js','Supabase','MongoDB'],a:'stats',r:'valorantesports'},
 {n:'Cozy Watchlist',k:'personal',t:'Web app',d:'Mi lista de series y películas vistas y pendientes, organizada por mis géneros favoritos.',s:['C#','ASP.NET','SQL Server'],a:'film'},
-{n:'Invitación Posada 2026',k:'personal',t:'Sitio de evento',d:'Invitación interactiva con cuenta regresiva, confirmación de asistencia, playlist colaborativa y evento para el calendario.',s:['TypeScript','Supabase','Edge Functions'],a:'invite',r:'InvitacionPosada26'},
-{n:'ALVE',k:'personal',t:'Sitio web',d:'Página para un pequeño emprendimiento que iniciamos entre amigos.',s:['HTML','CSS','JavaScript'],a:'site'},
+{n:'Invitación Posada 2026',k:'personal',t:'Sitio de evento',d:'Invitación interactiva con cuenta regresiva, confirmación de asistencia, playlist colaborativa y evento para el calendario.',s:['TypeScript','Supabase','Edge Functions'],a:'invite',r:'InvitacionPosada26',img:'posada'},
+{n:'ALVE',k:'personal',t:'Sitio web',d:'Página para un pequeño emprendimiento que iniciamos entre amigos.',s:['HTML','CSS','JavaScript'],a:'site',img:'alve'},
 {n:'Sistema de Gimnasio',k:'escolar',t:'Proyecto integrador',d:'Gestión completa de un gimnasio: socios, suscripciones, rutinas, clases, reservas, control de acceso y reportes.',s:['C#','ASP.NET Razor','SQL Server'],a:'dash',big:1,r:'PIA_GIMNASIO'},
 {n:'Análisis Financiero',k:'escolar',t:'Proyecto integrador',d:'Sistema para consultar y analizar los estados financieros de Walmart.',s:['Python'],a:'fin'},
 {n:'Tickets de Reparación',k:'escolar',t:'App de escritorio',d:'Aplicación para un taller: clientes, dispositivos, tickets de reparación, usuarios y reportes.',s:['C#','WinUI','XAML'],a:'desk',r:'PIA_TicketReparacion'},
-{n:'Veterinaria',k:'escolar',t:'Web app',d:'Sistema de citas para una veterinaria con catálogo de servicios y panel de administración.',s:['Python','Django','SQLite'],a:'paw',r:'PIA_Eq1'},
-{n:'Omnidata Tech',k:'escolar',t:'Sitio corporativo',d:'Sitio para una empresa de tecnología ficticia: misión, visión, valores y equipo, con animaciones al hacer scroll.',s:['HTML','CSS','JavaScript'],a:'omni',r:'PIA_Profesionalizacion'},
-{n:'Desarrollo Web',k:'escolar',t:'Evidencias',d:'Prácticas de HTML, CSS y JavaScript: calculadoras, juegos de adivinanza, fondos animados y más.',s:['HTML','CSS','JavaScript'],a:'code',r:'Ev2_DesarrolloWeb'},
+{n:'Veterinaria',k:'escolar',t:'Web app',d:'Sistema de citas para una veterinaria con catálogo de servicios y panel de administración.',s:['Python','Django','SQLite'],a:'paw',r:'PIA_Eq1',img:'veterinaria'},
+{n:'Omnidata Tech',k:'escolar',t:'Sitio corporativo',d:'Sitio para una empresa de tecnología ficticia: misión, visión, valores y equipo, con animaciones al hacer scroll.',s:['HTML','CSS','JavaScript'],a:'omni',r:'PIA_Profesionalizacion',img:'omnidata'},
+{n:'Desarrollo Web',k:'escolar',t:'Evidencias',d:'Prácticas de HTML, CSS y JavaScript: calculadoras, juegos de adivinanza, fondos animados y más.',s:['HTML','CSS','JavaScript'],a:'code',r:'Ev2_DesarrolloWeb',img:'desarrollo-web'},
 {n:'Fundamentos de Python',k:'escolar',t:'Prácticas',d:'Mis primeros programas en Python: cálculo de áreas, una sopa de letras, una mini veterinaria y un sistema de veterinaria completo.',s:['Python'],a:'py',big:1}
 ];
 const S=[['Front end','HTML, CSS, JavaScript, React, Next.js'],['Móvil','React Native con Expo'],['Back end','C#, ASP.NET, Python, Django'],['Datos','SQL Server, Supabase, Firebase, MongoDB'],['Escritorio','WinUI y XAML'],['Herramientas','Git, GitHub, Vercel, VS Code']];
 const bgs=[['#ffe3ee','#ffc4da'],['#efe6ff','#d9c8ff'],['#fff1e6','#ffd6e4']];
-const shell=(i,inner)=>{const [a,b]=bgs[i%3];return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#g${i})"/><ellipse cx="200" cy="236" rx="150" ry="10" fill="#c2577f" opacity=".14"/>${inner}</svg>`};
+const shell=(i,inner,fit)=>{const [a,b]=bgs[i%3];return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid ${fit||'slice'}"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${fit?'':`<rect width="400" height="250" fill="url(#g${i})"/>`}<ellipse cx="200" cy="236" rx="150" ry="10" fill="#c2577f" opacity=".14"/>${inner}</svg>`};
 const win=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="#f6f2f5"/><rect x="${x}" y="${y+12}" width="${w}" height="12" fill="#f6f2f5"/><circle cx="${x+14}" cy="${y+12}" r="4" fill="#ff8fb4"/><circle cx="${x+28}" cy="${y+12}" r="4" fill="#ffd28f"/><circle cx="${x+42}" cy="${y+12}" r="4" fill="#b9e6c4"/>${c}`;
 const line=(x,y,w,c='#efe4ea',h=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`;
 const A={
@@ -158,7 +162,7 @@ code:()=>win(60,30,280,190,`${[['#b78cff',40],['#ff5c9a',90],['#1d1d1f',60],['#f
 const K={personal:'Personal',escolar:'Escolar',profesional:'Profesional'};
 const grid=document.getElementById('grid');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const render=f=>{const L=P.filter(p=>f=='todos'||p.k==f);grid.innerHTML=L.map((p,i)=>`<article class="card${p.big&&f=='todos'?' big':''}" style="animation-delay:${i*70}ms"><div class="art">${shell(i,A[p.a]())}</div><div class="body"><span class="kind">${K[p.k]} · ${esc(p.t)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="tags">${p.s.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p.r?`<a class="link" href="https://github.com/anagatuna/${p.r}">Ver en GitHub ›</a>`:'<span class="priv">Repositorio privado</span>'}</div></article>`).join('')};
+const render=f=>{const L=P.filter(p=>f=='todos'||p.k==f);grid.innerHTML=L.map((p,i)=>`<article class="card${p.big&&f=='todos'?' big':''}" style="animation-delay:${i*70}ms"><div class="art" style="background:linear-gradient(${bgs[i%3][0]},${bgs[i%3][1]})">${p.img?(p.mob?`<div class="shot mob" style="--b:${bgs[i%3][0]}"><img src="img/${p.img}.jpg" alt="Captura de ${esc(p.n)}" loading="lazy"></div>`:`<div class="shot" style="--b:${bgs[i%3][0]}"><img src="img/${p.img}.jpg" alt="Captura de ${esc(p.n)}" loading="lazy"></div>`):shell(i,A[p.a](),p.big&&f=='todos'&&innerWidth>600?'meet':'')}</div><div class="body"><span class="kind">${K[p.k]} · ${esc(p.t)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="tags">${p.s.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p.r?`<a class="link" href="https://github.com/anagatuna/${p.r}">Ver en GitHub ›</a>`:'<span class="priv">Repositorio privado</span>'}</div></article>`).join('')};
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c==b));render(b.dataset.f)}));
 render('todos');
 document.getElementById('skills').innerHTML=S.map(([a,b])=>`<div class="skill"><b>${a}</b><span>${b}</span></div>`).join('');
